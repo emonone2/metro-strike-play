@@ -1037,6 +1037,26 @@
           font-size: 9px;
         }
       }
+      #madeBy {
+        position: fixed;
+        left: 50%;
+        bottom: 10px;
+        transform: translateX(-50%);
+        z-index: 9999;
+        font:
+          600 11px system-ui,
+          sans-serif;
+        letter-spacing: 0.06em;
+        color: #d9f3ebcc;
+        text-decoration: none;
+        text-shadow: 0 1px 4px #000;
+        white-space: nowrap;
+        touch-action: manipulation;
+      }
+      #madeBy:hover {
+        color: #8fffd5;
+        text-decoration: underline;
+      }
     </style>
   </head>
   <body>
@@ -1407,6 +1427,13 @@
         <i></i><span id="skyLabel">Day</span>
       </div>
     </aside>
+    <a
+      id="madeBy"
+      href="https://web.facebook.com/md.ar.emon.2024"
+      target="_blank"
+      rel="noopener noreferrer"
+      >made by AR Emon</a
+    >
     <script type="module" src="./game.js"></script>
   </body>
 </html>
