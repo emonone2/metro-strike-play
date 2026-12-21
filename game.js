@@ -1,4 +1,5 @@
 import { weaponModel } from "./src/arsenal.js";
+import { createWireBirds } from "./src/birds.js";
 import { electricalFaults } from "./src/electrical.js";
 import { menus } from "./src/menu.js";
 import { deck } from "./src/layout.js";
@@ -94,6 +95,13 @@ const illuminate = lighting(
 );
 const effects = new Particles(scene, settings);
 const faults = electricalFaults(scene, records, effects);
+const wireBirds = createWireBirds({
+  scene,
+  stationRoot,
+  effects,
+  getSfx: () => sfx,
+  onNoise: (p) => noise(p),
+});
 const missions = [
   "Metro infiltration",
   "Platform conflict",
@@ -427,6 +435,7 @@ function reset(n) {
   resetHud();
   enemies.slice().forEach((e) => clearEnemy(e));
   damageSystem.reset();
+  wireBirds.reset();
   if (n < 2) {
     enemy(-1, 14, 0);
     enemy(-2.7, 19, 1);
@@ -503,6 +512,7 @@ function stop(mode) {
     enemies.slice().forEach((e) => clearEnemy(e));
     fallenTick(fallen, 6);
     damageSystem.reset();
+  wireBirds.reset();
     train.reset();
     service(0);
     stop();
@@ -605,6 +615,8 @@ function shoot() {
     }
     const p = pos.clone().addScaledVector(dir, dist);
     if (!i) effects.tracer(muzzle, p, activeRound);
+    if (!target)
+      wireBirds.checkShot(pos, dir, dist, power, damageSystem.shot);
     if (!target && surface) {
       damageSystem.hit(surface, dir, power, sfx);
       if (!i) hear(enemies, surface.point, 9);
@@ -949,6 +961,7 @@ function frame(now) {
     marker.visible = false;
   }
   breeze(clock, cam, settings);
+  wireBirds.tick(dt, clock, train, cam);
   drawSquad(cam, enemies, fallen, settings.range);
   detailLevel(cam, settings.range);
   faults.tick(cam, playing ? dt : 0, settings, $("blink").checked);
